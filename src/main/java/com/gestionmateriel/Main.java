@@ -23,7 +23,7 @@ public class Main {
         DatabaseConnection db = DatabaseConnection.getInstance();
 
         try {
-            // 1) Test de connexion MySQL
+
             if (!db.testConnection()) {
                 System.out.println("✗ Échec de connexion à MySQL ! Vérifie que XAMPP/MySQL est démarré.");
                 return;
@@ -35,10 +35,8 @@ public class Main {
             MaterielService materielService = new MaterielServiceImpl();
             EmpruntService empruntService = new EmpruntServiceImpl();
 
-            // Suffixe unique باش تقدر تعاود تـ run بلا تعارض
             long suffix = System.currentTimeMillis() % 10000;
 
-            // 2) Responsable (نجيبو الأول إلا كاين، وإلا نزيدو واحد)
             System.out.println("=== TEST 1 : RESPONSABLE ===");
             List<Responsable> responsables = responsableDAO.findAll();
             Responsable resp;
@@ -51,7 +49,6 @@ public class Main {
                 System.out.println("✓ Responsable existant utilisé : ID=" + resp.getId());
             }
 
-            // 3) Employe : ajout + affichage + recherche + modification
             System.out.println("\n=== TEST 2 : EMPLOYE ===");
             Employe emp = new Employe("Bennani", "Salma", "s.bennani" + suffix + "@entreprise.ma", "IT");
             employeService.ajouterEmploye(emp);
@@ -62,14 +59,12 @@ public class Main {
             System.out.println("✓ Employé modifié : " + employeService.trouverParId(emp.getId()));
             System.out.println("✓ Recherche 'Bennani' : " + employeService.rechercher("Bennani").size() + " résultat(s)");
 
-            // 4) Materiel : ajout + test R1 (référence unique)
             System.out.println("\n=== TEST 3 : MATERIEL + REGLE R1 ===");
             String ref = "LAP-" + suffix;
             Materiel mat = new Materiel(ref, "Dell Latitude 5540", "PC Portable", "BON", true, resp.getId());
             materielService.ajouterMateriel(mat);
             System.out.println("✓ Matériel ajouté : ID=" + mat.getId() + " | " + mat + " | dispo=" + mat.isDisponible());
 
-            // Test R1 : نعاودو نفس المرجع (خاص ترمي BusinessException)
             try {
                 Materiel doublon = new Materiel(ref, "Autre PC", "PC Portable", "BON", true, resp.getId());
                 materielService.ajouterMateriel(doublon);
@@ -78,13 +73,11 @@ public class Main {
                 System.out.println("✓ R1 OK (erreur attendue) : " + e.getMessage());
             }
 
-            // 5) Emprunt : Transaction + test R2 + blocage suppression employé
             System.out.println("\n=== TEST 4 : EMPRUNT (TRANSACTION) + REGLE R2 ===");
             empruntService.emprunterMateriel(emp.getId(), mat.getId(), resp.getId());
             System.out.println("✓ Emprunt enregistré !");
             System.out.println("  -> Disponible après emprunt : " + materielService.trouverParId(mat.getId()).isDisponible());
 
-            // Test R2 : نحاولو نسلفو نفس الجهاز وهو مسلف
             try {
                 empruntService.emprunterMateriel(emp.getId(), mat.getId(), resp.getId());
                 System.out.println("✗ ERREUR : R2 n'a pas bloqué l'emprunt !");
@@ -92,7 +85,6 @@ public class Main {
                 System.out.println("✓ R2 OK (erreur attendue) : " + e.getMessage());
             }
 
-            // Test منع حذف موظف عندو تسليف جاري
             try {
                 employeService.supprimerEmploye(emp.getId());
                 System.out.println("✗ ERREUR : la suppression aurait dû être bloquée !");
@@ -100,18 +92,15 @@ public class Main {
                 System.out.println("✓ Blocage suppression employé OK : " + e.getMessage());
             }
 
-            // 6) عرض التسليفات الجارية
             List<Emprunt> enCours = empruntService.listerEnCours();
             System.out.println("\n✓ Emprunts en cours : " + enCours.size());
 
-            // نلقاو الـ emprunt لي زدناه
             Integer empruntId = enCours.stream()
                     .filter(em -> mat.getId().equals(em.getMaterielId()))
                     .map(Emprunt::getId)
                     .findFirst()
                     .orElse(null);
 
-            // 7) Retour (Transaction)
             System.out.println("\n=== TEST 5 : RETOUR (TRANSACTION) ===");
             if (empruntId != null) {
                 empruntService.retournerMateriel(empruntId, LocalDate.now());
@@ -119,7 +108,6 @@ public class Main {
                 System.out.println("  -> Disponible après retour : " + materielService.trouverParId(mat.getId()).isDisponible());
             }
 
-            // 8) تغيير الحالة (EN_PANNE -> BON) + اختبار R2 مع جهاز خاسر
             System.out.println("\n=== TEST 6 : CHANGEMENT D'ETAT ===");
             materielService.changerEtat(mat.getId(), "EN_PANNE");
             Materiel apresPanne = materielService.trouverParId(mat.getId());

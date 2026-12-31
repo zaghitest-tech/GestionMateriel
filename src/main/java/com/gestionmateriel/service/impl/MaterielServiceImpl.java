@@ -34,12 +34,10 @@ public class MaterielServiceImpl implements MaterielService {
     public boolean ajouterMateriel(Materiel materiel) {
         validerMateriel(materiel);
 
-        // R1 : la référence doit être unique
         if (materielDAO.existsByReference(materiel.getReference())) {
             throw new BusinessException("R1 : Un matériel avec la référence '" + materiel.getReference() + "' existe déjà.");
         }
 
-        // Si l'état indique une indisponibilité, forcer disponible = false
         if (isEtatIndisponible(materiel.getEtat())) {
             materiel.setDisponible(false);
         }
@@ -59,7 +57,6 @@ public class MaterielServiceImpl implements MaterielService {
 
         validerMateriel(materiel);
 
-        // R1 : si la référence change, vérifier son unicité
         if (!existant.getReference().equalsIgnoreCase(materiel.getReference())
                 && materielDAO.existsByReference(materiel.getReference())) {
             throw new BusinessException("R1 : Un matériel avec la référence '" + materiel.getReference() + "' existe déjà.");

@@ -11,14 +11,14 @@ public class DatabaseConnection {
 
     private static DatabaseConnection instance;
     private final HikariDataSource dataSource;
-//pour aucun claase criee un objet de (DatabaseConnection)
+
     private DatabaseConnection() {
         HikariConfig config = new HikariConfig();
         config.setJdbcUrl(DatabaseConfig.getUrl());
         config.setUsername(DatabaseConfig.getUsername());
         config.setPassword(DatabaseConfig.getPassword());
 
-        dataSource = new HikariDataSource(config);//creation du pool
+        dataSource = new HikariDataSource(config);
         System.out.println("✓ Pool HikariCP initialisé !");
     }
 
@@ -28,7 +28,7 @@ public class DatabaseConnection {
         }
         return instance;
     }
-//une seule objet e dbC
+
     public Connection getConnection() throws SQLException {
         return dataSource.getConnection();
     }

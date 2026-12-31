@@ -22,7 +22,6 @@ import java.util.List;
 
 public class EmpruntServiceImpl implements EmpruntService {
 
-    // Limite d'emprunts simultanés par employé (modifiable selon le cahier des charges)
     public static final int MAX_EMPRUNTS_EN_COURS = 3;
 
     private final EmpruntDAO empruntDAO;
@@ -64,14 +63,12 @@ public class EmpruntServiceImpl implements EmpruntService {
             throw new BusinessException("Aucun responsable trouvé avec l'ID : " + responsableId);
         }
 
-        // R2 : le matériel doit être disponible, en état utilisable et sans emprunt en cours
         if (!materiel.isDisponible()
                 || MaterielServiceImpl.isEtatIndisponible(materiel.getEtat())
                 || empruntDAO.hasEmpruntEnCoursByMateriel(materielId)) {
             throw new BusinessException("R2 : Le matériel '" + materiel.getReference() + "' n'est pas disponible pour un emprunt.");
         }
 
-        // R3 : limite d'emprunts simultanés par employé
         int enCours = empruntDAO.countEmpruntsEnCoursByEmploye(employeId);
         if (enCours >= MAX_EMPRUNTS_EN_COURS) {
             throw new BusinessException("R3 : Cet employé a déjà atteint la limite de " + MAX_EMPRUNTS_EN_COURS + " emprunts en cours.");
@@ -79,7 +76,6 @@ public class EmpruntServiceImpl implements EmpruntService {
 
         Emprunt emprunt = new Emprunt(LocalDate.now(), employeId, materielId, responsableId);
 
-        // Transaction : insérer l'emprunt ET rendre le matériel indisponible
         try (Connection conn = DatabaseConnection.getInstance().getConnection()) {
             conn.setAutoCommit(false);
             try {
@@ -126,7 +122,6 @@ public class EmpruntServiceImpl implements EmpruntService {
         Materiel materiel = materielDAO.findById(emprunt.getMaterielId());
         boolean rendreDisponible = materiel != null && !MaterielServiceImpl.isEtatIndisponible(materiel.getEtat());
 
-        // Transaction : enregistrer le retour ET remettre le matériel disponible (si en bon état)
         try (Connection conn = DatabaseConnection.getInstance().getConnection()) {
             conn.setAutoCommit(false);
             try {

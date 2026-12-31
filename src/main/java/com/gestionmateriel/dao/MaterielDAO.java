@@ -11,12 +11,11 @@ public interface MaterielDAO {
     boolean delete(Integer id);
     Materiel findById(Integer id);
     Materiel findByReference(String reference);
-    boolean existsByReference(String reference); // R1
+    boolean existsByReference(String reference);
     List<Materiel> findAll();
     List<Materiel> search(String keyword);
     boolean updateEtat(Integer id, String etat);
     boolean updateDisponibilite(Integer id, boolean disponible);
 
-    // Support Transaction (ne ferme pas la Connection dans le DAO)
     boolean updateDisponibilite(Connection conn, Integer id, boolean disponible) throws SQLException;
 }
