@@ -1,7 +1,10 @@
 package com.gestionmateriel.controller;
 
+import com.gestionmateriel.dao.ResponsableDAO;
+import com.gestionmateriel.dao.impl.ResponsableDAOImpl;
 import com.gestionmateriel.exception.BusinessException;
 import com.gestionmateriel.model.Materiel;
+import com.gestionmateriel.model.Responsable;
 import com.gestionmateriel.service.MaterielService;
 import com.gestionmateriel.service.impl.MaterielServiceImpl;
 import javafx.collections.FXCollections;
@@ -43,6 +46,7 @@ public class MaterielController {
     @FXML private Label lblMessage;
 
     private final MaterielService materielService = new MaterielServiceImpl();
+    private final ResponsableDAO responsableDAO = new ResponsableDAOImpl();
     private final ObservableList<Materiel> materielsList = FXCollections.observableArrayList();
 
     @FXML
@@ -72,7 +76,14 @@ public class MaterielController {
                 return;
             }
 
-            Materiel materiel = new Materiel(reference, designation, type, etat, true, null);
+            List<Responsable> responsables = responsableDAO.findAll();
+            if (responsables.isEmpty()) {
+                afficherErreur("Aucun responsable trouvé dans la base de données.");
+                return;
+            }
+            Integer responsableId = responsables.get(0).getId();
+
+            Materiel materiel = new Materiel(reference, designation, type, etat, true, responsableId);
             if (materielService.ajouterMateriel(materiel)) {
                 viderFormulaireAjout();
                 chargerMateriels();

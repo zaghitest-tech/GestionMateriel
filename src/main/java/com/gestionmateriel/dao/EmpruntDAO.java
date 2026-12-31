@@ -14,12 +14,10 @@ public interface EmpruntDAO {
     List<Emprunt> findEnCours();
     List<Emprunt> findByEmploye(Integer employeId);
 
-    // Vérifications métier (Service)
     boolean hasEmpruntEnCoursByEmploye(Integer employeId);
     boolean hasEmpruntEnCoursByMateriel(Integer materielId);
     int countEmpruntsEnCoursByEmploye(Integer employeId);
 
-    // Support Transaction (ne ferme pas la Connection dans le DAO)
     boolean add(Connection conn, Emprunt emprunt) throws SQLException;
     boolean enregistrerRetour(Connection conn, Integer idEmprunt, LocalDate dateRetourEffective) throws SQLException;
 }
