@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.gestionmateriel.controller.EmpruntController"
+      prefWidth="900.0"
+      prefHeight="600.0"
+      spacing="12.0">
+
+    <padding>
+        <Insets top="15" right="15" bottom="15" left="15"/>
+    </padding>
+
+    <children>
+
+        <Label text="Gestion des emprunts"
+               style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+        <Label text="Enregistrer un emprunt"/>
+
+        <HBox spacing="10" alignment="BOTTOM_LEFT">
+
+            <VBox spacing="5">
+                <Label text="Employé"/>
+                <ComboBox fx:id="comboEmploye"
+                          promptText="Choisir un employé"
+                          prefWidth="200"/>
+            </VBox>
+
+            <VBox spacing="5">
+                <Label text="Matériel disponible"/>
+                <ComboBox fx:id="comboMateriel"
+                          promptText="Choisir un matériel"
+                          prefWidth="200"/>
+            </VBox>
+
+            <VBox spacing="5">
+                <Label text="Responsable"/>
+                <ComboBox fx:id="comboResponsable"
+                          promptText="Choisir un responsable"
+                          prefWidth="200"/>
+            </VBox>
+
+            <Button fx:id="btnEnregistrer"
+                    text="Enregistrer"
+                    onAction="#handleEnregistrer"/>
+
+        </HBox>
+
+        <Label text="La date d'emprunt est enregistrée automatiquement."/>
+
+        <Separator/>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+
+            <Label text="Liste des emprunts"/>
+
+            <Button fx:id="btnActualiser"
+                    text="Actualiser"
+                    onAction="#handleActualiser"/>
+
+        </HBox>
+
+        <TableView fx:id="tableEmprunts"
+                   VBox.vgrow="ALWAYS">
+
+            <columns>
+
+                <TableColumn fx:id="colId"
+                             text="ID"
+                             prefWidth="60"/>
+
+                <TableColumn fx:id="colEmployeId"
+                             text="Employé"
+                             prefWidth="200"/>
+
+                <TableColumn fx:id="colMaterielId"
+                             text="Matériel"
+                             prefWidth="200"/>
+
+                <TableColumn fx:id="colResponsableId"
+                             text="Responsable"
+                             prefWidth="200"/>
+
+                <TableColumn fx:id="colDateEmprunt"
+                             text="Date d'emprunt"
+                             prefWidth="180"/>
+
+            </columns>
+
+            <placeholder>
+                <Label text="Aucun emprunt à afficher"/>
+            </placeholder>
+
+        </TableView>
+
+        <Label fx:id="lblMessage" wrapText="true"/>
+
+    </children>
+
+</VBox>
