@@ -14,6 +14,7 @@ public class Employe {
     private String prenom;
     private String email;
     private String service;
+    private String motDePasse;
 
     public Employe(String nom, String prenom, String email, String service) {
         this.nom = nom;

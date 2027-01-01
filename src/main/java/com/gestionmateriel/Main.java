@@ -41,7 +41,7 @@ public class Main {
             List<Responsable> responsables = responsableDAO.findAll();
             Responsable resp;
             if (responsables.isEmpty()) {
-                resp = new Responsable(null, "Alami", "Youssef", "y.alami" + suffix + "@entreprise.ma");
+                resp = new Responsable(null, "Alami", "Youssef", "y.alami" + suffix + "@entreprise.ma", "1234");
                 responsableDAO.save(resp);
                 System.out.println("✓ Responsable ajouté : ID=" + resp.getId());
             } else {

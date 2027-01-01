@@ -18,12 +18,20 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
+import java.io.IOException;
 
 import java.util.List;
 
 public class MaterielController {
 
     @FXML private TextField txtReference;
+    @FXML private VBox rootPane;
     @FXML private TextField txtDesignation;
     @FXML private TextField txtType;
     @FXML private ComboBox<String> comboEtat;
@@ -192,5 +200,27 @@ public class MaterielController {
     private void afficherErreur(String message) {
         lblMessage.setStyle("-fx-text-fill: #c62828;");
         lblMessage.setText(message);
+    }
+    @FXML
+    private void goToMateriels(ActionEvent event) throws IOException {
+        changerScene("/views/materiel-view.fxml", "Espace Responsable - Matériels");
+    }
+
+    @FXML
+    private void goToEmprunts(ActionEvent event) throws IOException {
+        changerScene("/views/emprunt-view.fxml", "Espace Responsable - Emprunts");
+    }
+
+    @FXML
+    private void handleDeconnexion(ActionEvent event) throws IOException {
+        changerScene("/views/login-view.fxml", "Connexion - Gestion du matériel");
+    }
+
+    private void changerScene(String fxmlPath, String titre) throws IOException {
+        Parent root = FXMLLoader.load(getClass().getResource(fxmlPath));
+        Stage stage = (Stage) rootPane.getScene().getWindow();
+        stage.setTitle(titre);
+        stage.setScene(new Scene(root));
+        stage.show();
     }
 }

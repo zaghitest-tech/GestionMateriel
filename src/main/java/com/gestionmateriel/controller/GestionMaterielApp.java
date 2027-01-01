@@ -14,11 +14,10 @@ public class GestionMaterielApp extends Application {
     @Override
     public void start(Stage stage) throws IOException {
 
-        URL fxmlUrl = getClass().getResource("/views/emprunt-view.fxml");
-
+        URL fxmlUrl = getClass().getResource("/views/login-view.fxml");
         if (fxmlUrl == null) {
             throw new IllegalStateException(
-                    "Fichier FXML introuvable : /views/emprunt-view.fxml"
+                    "Fichier FXML introuvable : /views/login-view.fxml"
             );
         }
 
@@ -28,7 +27,7 @@ public class GestionMaterielApp extends Application {
 
         Scene scene = new Scene(root);
 
-        stage.setTitle("Gestion des emprunts");
+        stage.setTitle("Connexion - Gestion du matériel");
         stage.setScene(scene);
         stage.show();
     }

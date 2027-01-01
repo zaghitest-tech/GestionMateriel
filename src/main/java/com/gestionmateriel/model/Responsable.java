@@ -13,6 +13,7 @@ public class Responsable {
     private String nom;
     private String prenom;
     private String email;
+    private String motDePasse;
 
     public Responsable(String nom, String prenom, String email) {
         this.nom = nom;

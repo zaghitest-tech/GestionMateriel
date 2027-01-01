@@ -12,13 +12,14 @@ public class ResponsableDAOImpl implements ResponsableDAO {
 
     @Override
     public boolean save(Responsable responsable) {
-        String sql = "INSERT INTO responsables (nom, prenom, email) VALUES (?, ?, ?)";
+        String sql = "INSERT INTO responsables (nom, prenom, email, mot_de_passe) VALUES (?, ?, ?, ?)";
         try (Connection conn = DatabaseConnection.getInstance().getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 
             pstmt.setString(1, responsable.getNom());
             pstmt.setString(2, responsable.getPrenom());
             pstmt.setString(3, responsable.getEmail());
+            pstmt.setString(4, responsable.getMotDePasse() != null ? responsable.getMotDePasse() : "1234");
 
             int rowsAffected = pstmt.executeUpdate();
             if (rowsAffected > 0) {
@@ -37,7 +38,7 @@ public class ResponsableDAOImpl implements ResponsableDAO {
 
     @Override
     public Responsable findById(Integer id) {
-        String sql = "SELECT id, nom, prenom, email FROM responsables WHERE id = ?";
+        String sql = "SELECT id, nom, prenom, email, mot_de_passe FROM responsables WHERE id = ?";
         try (Connection conn = DatabaseConnection.getInstance().getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
@@ -49,7 +50,8 @@ public class ResponsableDAOImpl implements ResponsableDAO {
                             rs.getInt("id"),
                             rs.getString("nom"),
                             rs.getString("prenom"),
-                            rs.getString("email")
+                            rs.getString("email"),
+                            rs.getString("mot_de_passe")
                     );
                 }
             }
@@ -62,7 +64,7 @@ public class ResponsableDAOImpl implements ResponsableDAO {
     @Override
     public List<Responsable> findAll() {
         List<Responsable> responsables = new ArrayList<>();
-        String sql = "SELECT id, nom, prenom, email FROM responsables";
+        String sql = "SELECT id, nom, prenom, email, mot_de_passe FROM responsables";
         try (Connection conn = DatabaseConnection.getInstance().getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql);
              ResultSet rs = pstmt.executeQuery()) {
@@ -72,7 +74,8 @@ public class ResponsableDAOImpl implements ResponsableDAO {
                         rs.getInt("id"),
                         rs.getString("nom"),
                         rs.getString("prenom"),
-                        rs.getString("email")
+                        rs.getString("email"),
+                        rs.getString("mot_de_passe")
                 ));
             }
         } catch (SQLException e) {

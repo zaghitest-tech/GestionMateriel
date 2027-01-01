@@ -4,101 +4,124 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox xmlns="http://javafx.com/javafx"
+<VBox fx:id="rootPane"
+      xmlns="http://javafx.com/javafx"
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.gestionmateriel.controller.EmpruntController"
       prefWidth="900.0"
       prefHeight="600.0"
       spacing="12.0">
 
-    <padding>
-        <Insets top="15" right="15" bottom="15" left="15"/>
-    </padding>
-
     <children>
 
-        <Label text="Gestion des emprunts"
-               style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+        <MenuBar>
+            <Menu text="Navigation">
+                <MenuItem text="Matériels" onAction="#goToMateriels"/>
+                <MenuItem text="Emprunts" onAction="#goToEmprunts"/>
+                <SeparatorMenuItem/>
+                <MenuItem text="Déconnexion" onAction="#handleDeconnexion"/>
+            </Menu>
+        </MenuBar>
 
-        <Label text="Enregistrer un emprunt"/>
+        <VBox spacing="12.0" VBox.vgrow="ALWAYS">
+            <padding>
+                <Insets top="10" right="15" bottom="15" left="15"/>
+            </padding>
 
-        <HBox spacing="10" alignment="BOTTOM_LEFT">
+            <children>
 
-            <VBox spacing="5">
-                <Label text="Employé"/>
-                <ComboBox fx:id="comboEmploye"
-                          promptText="Choisir un employé"
-                          prefWidth="200"/>
-            </VBox>
+                <Label text="Gestion des emprunts"
+                       style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
 
-            <VBox spacing="5">
-                <Label text="Matériel disponible"/>
-                <ComboBox fx:id="comboMateriel"
-                          promptText="Choisir un matériel"
-                          prefWidth="200"/>
-            </VBox>
+                <Label text="Enregistrer un emprunt"/>
 
-            <VBox spacing="5">
-                <Label text="Responsable"/>
-                <ComboBox fx:id="comboResponsable"
-                          promptText="Choisir un responsable"
-                          prefWidth="200"/>
-            </VBox>
+                <HBox spacing="10" alignment="BOTTOM_LEFT">
 
-            <Button fx:id="btnEnregistrer"
-                    text="Enregistrer"
-                    onAction="#handleEnregistrer"/>
+                    <VBox spacing="5">
+                        <Label text="Employé"/>
+                        <ComboBox fx:id="comboEmploye"
+                                  promptText="Choisir un employé"
+                                  prefWidth="200"/>
+                    </VBox>
 
-        </HBox>
+                    <VBox spacing="5">
+                        <Label text="Matériel disponible"/>
+                        <ComboBox fx:id="comboMateriel"
+                                  promptText="Choisir un matériel"
+                                  prefWidth="200"/>
+                    </VBox>
 
-        <Label text="La date d'emprunt est enregistrée automatiquement."/>
+                    <VBox spacing="5">
+                        <Label text="Responsable"/>
+                        <ComboBox fx:id="comboResponsable"
+                                  promptText="Choisir un responsable"
+                                  prefWidth="200"/>
+                    </VBox>
 
-        <Separator/>
+                    <Button fx:id="btnEnregistrer"
+                            text="Enregistrer"
+                            onAction="#handleEnregistrer"/>
 
-        <HBox spacing="10" alignment="CENTER_LEFT">
+                </HBox>
 
-            <Label text="Liste des emprunts"/>
+                <Label text="La date d'emprunt est enregistrée automatiquement."/>
 
-            <Button fx:id="btnActualiser"
-                    text="Actualiser"
-                    onAction="#handleActualiser"/>
+                <Separator/>
 
-        </HBox>
+                <HBox spacing="10" alignment="CENTER_LEFT">
 
-        <TableView fx:id="tableEmprunts"
-                   VBox.vgrow="ALWAYS">
+                    <Label text="Liste des emprunts"/>
 
-            <columns>
+                    <Button fx:id="btnActualiser"
+                            text="Actualiser"
+                            onAction="#handleActualiser"/>
 
-                <TableColumn fx:id="colId"
-                             text="ID"
-                             prefWidth="60"/>
+                    <Button fx:id="btnRetour"
+                            text="Enregistrer un retour"
+                            onAction="#handleRetour"/>
 
-                <TableColumn fx:id="colEmployeId"
-                             text="Employé"
-                             prefWidth="200"/>
+                </HBox>
 
-                <TableColumn fx:id="colMaterielId"
-                             text="Matériel"
-                             prefWidth="200"/>
+                <TableView fx:id="tableEmprunts" VBox.vgrow="ALWAYS">
 
-                <TableColumn fx:id="colResponsableId"
-                             text="Responsable"
-                             prefWidth="200"/>
+                    <columns>
 
-                <TableColumn fx:id="colDateEmprunt"
-                             text="Date d'emprunt"
-                             prefWidth="180"/>
+                        <TableColumn fx:id="colId"
+                                     text="ID"
+                                     prefWidth="60"/>
 
-            </columns>
+                        <TableColumn fx:id="colEmployeId"
+                                     text="Employé"
+                                     prefWidth="150"/>
 
-            <placeholder>
-                <Label text="Aucun emprunt à afficher"/>
-            </placeholder>
+                        <TableColumn fx:id="colMaterielId"
+                                     text="Matériel"
+                                     prefWidth="150"/>
 
-        </TableView>
+                        <TableColumn fx:id="colResponsableId"
+                                     text="Responsable"
+                                     prefWidth="150"/>
 
-        <Label fx:id="lblMessage" wrapText="true"/>
+                        <TableColumn fx:id="colDateEmprunt"
+                                     text="Date d'emprunt"
+                                     prefWidth="160"/>
+
+                        <TableColumn fx:id="colDateRetour"
+                                     text="Date de retour"
+                                     prefWidth="160"/>
+
+                    </columns>
+
+                    <placeholder>
+                        <Label text="Aucun emprunt à afficher"/>
+                    </placeholder>
+
+                </TableView>
+
+                <Label fx:id="lblMessage" wrapText="true"/>
+
+            </children>
+        </VBox>
 
     </children>
 
