@@ -12,7 +12,7 @@ public class EmployeDAOImpl implements EmployeDAO {
 
     @Override
     public boolean add(Employe employe) {
-        String sql = "INSERT INTO employes (nom, prenom, email, service) VALUES (?, ?, ?, ?)";
+        String sql = "INSERT INTO employes (nom, prenom, email, service, mot_de_passe) VALUES (?, ?, ?, ?, ?)";
         try (Connection conn = DatabaseConnection.getInstance().getConnection();
              PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 
@@ -20,6 +20,7 @@ public class EmployeDAOImpl implements EmployeDAO {
             ps.setString(2, employe.getPrenom());
             ps.setString(3, employe.getEmail());
             ps.setString(4, employe.getService());
+            ps.setString(5, employe.getMotDePasse() != null ? employe.getMotDePasse() : "1234");
 
             int rows = ps.executeUpdate();
             if (rows > 0) {
@@ -38,7 +39,7 @@ public class EmployeDAOImpl implements EmployeDAO {
 
     @Override
     public boolean update(Employe employe) {
-        String sql = "UPDATE employes SET nom = ?, prenom = ?, email = ?, service = ? WHERE id = ?";
+        String sql = "UPDATE employes SET nom = ?, prenom = ?, email = ?, service = ?, mot_de_passe = ? WHERE id = ?";
         try (Connection conn = DatabaseConnection.getInstance().getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
@@ -46,7 +47,8 @@ public class EmployeDAOImpl implements EmployeDAO {
             ps.setString(2, employe.getPrenom());
             ps.setString(3, employe.getEmail());
             ps.setString(4, employe.getService());
-            ps.setInt(5, employe.getId());
+            ps.setString(5, employe.getMotDePasse() != null ? employe.getMotDePasse() : "1234");
+            ps.setInt(6, employe.getId());
 
             return ps.executeUpdate() > 0;
         } catch (SQLException e) {
@@ -71,7 +73,7 @@ public class EmployeDAOImpl implements EmployeDAO {
 
     @Override
     public Employe findById(Integer id) {
-        String sql = "SELECT id, nom, prenom, email, service FROM employes WHERE id = ?";
+        String sql = "SELECT id, nom, prenom, email, service, mot_de_passe FROM employes WHERE id = ?";
         try (Connection conn = DatabaseConnection.getInstance().getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
@@ -90,7 +92,7 @@ public class EmployeDAOImpl implements EmployeDAO {
     @Override
     public List<Employe> findAll() {
         List<Employe> list = new ArrayList<>();
-        String sql = "SELECT id, nom, prenom, email, service FROM employes ORDER BY id DESC";
+        String sql = "SELECT id, nom, prenom, email, service, mot_de_passe FROM employes ORDER BY id DESC";
         try (Connection conn = DatabaseConnection.getInstance().getConnection();
              PreparedStatement ps = conn.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
@@ -107,7 +109,7 @@ public class EmployeDAOImpl implements EmployeDAO {
     @Override
     public List<Employe> search(String keyword) {
         List<Employe> list = new ArrayList<>();
-        String sql = "SELECT id, nom, prenom, email, service FROM employes "
+        String sql = "SELECT id, nom, prenom, email, service, mot_de_passe FROM employes "
                    + "WHERE nom LIKE ? OR prenom LIKE ? OR email LIKE ? OR service LIKE ?";
         String pattern = "%" + keyword + "%";
         try (Connection conn = DatabaseConnection.getInstance().getConnection();
@@ -135,7 +137,8 @@ public class EmployeDAOImpl implements EmployeDAO {
                 rs.getString("nom"),
                 rs.getString("prenom"),
                 rs.getString("email"),
-                rs.getString("service")
+                rs.getString("service"),
+                rs.getString("mot_de_passe")
         );
     }
 }
